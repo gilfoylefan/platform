@@ -1,0 +1,1646 @@
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>44.03.05 — Кейсы (Математика + доп. квалификация)</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#0f1733;
+      --panel2:#101b3d;
+      --text:#e8ecff;
+      --muted:#a9b2da;
+      --line:rgba(255,255,255,.10);
+      --accent:#7c5cff;
+      --accent2:#2ee59d;
+      --warn:#ffcc66;
+      --bad:#ff5c7c;
+      --good:#2ee59d;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:16px;
+      --radius2:22px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:
+        radial-gradient(1200px 600px at 20% -10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(1000px 500px at 90% 10%, rgba(46,229,157,.18), transparent 60%),
+        radial-gradient(900px 450px at 60% 110%, rgba(255,204,102,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 18px 80px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:12px;
+      z-index:10;
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      min-width:260px;
+    }
+    .logo{
+      width:40px;height:40px;
+      border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(135deg, rgba(124,92,255,.95), rgba(46,229,157,.75));
+      box-shadow: 0 12px 30px rgba(124,92,255,.25);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 10% 20%, rgba(255,255,255,.25), transparent 45%);
+      transform: rotate(18deg);
+    }
+    .titleBlock{ display:flex; flex-direction:column; }
+    .titleBlock .k{ font-size:12px; color:var(--muted); }
+    .titleBlock .t{ font-weight:700; letter-spacing:.2px; }
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      user-select:none;
+    }
+    .chip b{ color:var(--text); font-weight:700; }
+
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:650;
+      cursor:pointer;
+      transition: transform .08s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .btn:hover{ background:rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+    .btn:active{ transform: translateY(1px); }
+
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,92,255,.95), rgba(124,92,255,.55));
+      border-color: rgba(124,92,255,.45);
+      box-shadow: 0 18px 40px rgba(124,92,255,.18);
+    }
+    .btn.primary:hover{
+      background: linear-gradient(135deg, rgba(124,92,255,1), rgba(124,92,255,.6));
+      border-color: rgba(124,92,255,.65);
+    }
+
+    .hero{
+      margin-top:18px;
+      padding:18px 18px;
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow:var(--shadow);
+    }
+    .hero h1{
+      margin:0 0 10px;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .hero p{ margin:0; color:var(--muted); }
+    .hero .meta{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:16px;
+    }
+
+    details.case{
+      border:1px solid var(--line);
+      border-radius:var(--radius2);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      box-shadow: 0 14px 40px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    details.case[open]{
+      border-color: rgba(124,92,255,.35);
+      box-shadow: 0 18px 55px rgba(124,92,255,.10), 0 14px 40px rgba(0,0,0,.25);
+    }
+
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{ display:none; }
+
+    .caseTitle{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .caseTitle .n{
+      font-size:12px;
+      color:var(--muted);
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .caseTitle .h{
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:16px;
+    }
+    .pill{
+      font-family:var(--mono);
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+
+    .chev{
+      width:34px;height:34px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+      transition: transform .15s ease;
+    }
+    details[open] summary .chev{ transform: rotate(180deg); }
+
+    .content{
+      padding: 0 16px 16px;
+      border-top:1px solid var(--line);
+    }
+
+    .cols{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width: 900px){
+      .cols{ grid-template-columns: 1fr; }
+      .brand{ min-width:unset; }
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background: rgba(16,27,61,.45);
+      border-radius: var(--radius);
+      padding:14px;
+    }
+    .card h3{
+      margin:0 0 10px;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .card p, .card li{ color: var(--muted); }
+    .card p{ margin:0; }
+    .card ul{ margin:8px 0 0 18px; }
+
+    .problem{
+      border-left:3px solid rgba(255,204,102,.55);
+      padding-left:12px;
+    }
+    .solution{
+      border-left:3px solid rgba(46,229,157,.55);
+      padding-left:12px;
+    }
+
+    .hint{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:12px;
+      border-radius:14px;
+      border:1px dashed rgba(124,92,255,.35);
+      background: rgba(124,92,255,.10);
+      color: var(--text);
+      margin-top:10px;
+    }
+    .hint .ic{
+      width:28px; height:28px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(124,92,255,.22);
+      border:1px solid rgba(124,92,255,.35);
+      flex:0 0 auto;
+    }
+    .hint small{ color: var(--muted); display:block; margin-top:3px; }
+
+    textarea, input[type="text"]{
+      width:100%;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      border-radius: 14px;
+      padding:12px 12px;
+      outline:none;
+      font: inherit;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    textarea:focus, input[type="text"]:focus{
+      border-color: rgba(124,92,255,.55);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.18);
+    }
+    textarea{ min-height:120px; resize: vertical; }
+
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-top:10px;
+    }
+    .row .btn{ flex: 0 0 auto; }
+    .muted{ color: var(--muted); }
+
+    .quiz{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid var(--line);
+    }
+    .q{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+    }
+    .q legend{
+      font-weight:750;
+      margin-bottom:8px;
+    }
+    .opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:7px 8px;
+      border-radius:12px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .opt:hover{ background: rgba(255,255,255,.05); }
+    .opt input{ margin-top:3px; }
+    .result{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+    .result.good{
+      border-color: rgba(46,229,157,.35);
+      background: rgba(46,229,157,.10);
+      color: rgba(232,236,255,.95);
+    }
+    .result.bad{
+      border-color: rgba(255,92,124,.35);
+      background: rgba(255,92,124,.10);
+      color: rgba(232,236,255,.95);
+    }
+
+    .svgWrap{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.14);
+      border-radius: 16px;
+      padding:10px;
+      overflow:hidden;
+    }
+    svg{ width:100%; height:auto; display:block; }
+
+    .footer{
+      margin-top:18px;
+      padding:16px;
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      box-shadow: var(--shadow);
+    }
+    .footer h2{ margin:0 0 10px; font-size:18px; }
+    .footer p{ margin:0 0 12px; color:var(--muted); }
+    .checks{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 900px){ .checks{ grid-template-columns:1fr; } }
+    .checkItem{
+      padding:12px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      background: rgba(0,0,0,.12);
+    }
+    .checkItem label{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      cursor:pointer;
+      user-select:none;
+      color: var(--muted);
+    }
+    .checkItem input{ margin-top:2px; }
+    .kbd{
+      font-family: var(--mono);
+      font-size: 12px;
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+    }
+
+    .small{ font-size:12px; color:var(--muted); }
+    .hide{ display:none !important; }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="titleBlock">
+          <div class="k">44.03.05 · Педагогическое образование (2 профиля)</div>
+          <div class="t">Кейсы по методике математики</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div class="chip" title="Прогресс по мини-тестам">
+          ✅ <b id="score">0</b>/<span id="total">0</span> мини-тестов
+        </div>
+        <button class="btn" id="expandAll" type="button">Развернуть всё</button>
+        <button class="btn" id="collapseAll" type="button">Свернуть всё</button>
+        <button class="btn primary" id="resetAll" type="button">Сбросить ответы</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>Профиль «Математика с дополнительной квалификацией (информатика / физика / дополнительное образование)»</h1>
+      <p>
+        Формат работы: раскрывайте кейс → набросайте своё решение → пройдите мини-тест (самопроверка) →
+        сравните с эталоном → отметьте выводы в рефлексии внизу.
+      </p>
+      <div class="meta">
+        <div class="chip">💡 Подсказки: <span class="kbd">Показать</span> внутри кейса</div>
+        <div class="chip">🧪 Мини-тест: 1 вопрос на кейс</div>
+        <div class="chip">🧠 Цель: от «алгоритма» к «смыслу»</div>
+      </div>
+    </div>
+
+    <div class="grid" id="cases">
+
+      <!-- CASE 1 -->
+      <details class="case" data-case="1">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 1</span><span>Алгебра</span></div>
+            <div class="h">«Алгебраические преобразования: формализм вместо понимания»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Учащиеся 7-го класса уверенно раскрывают скобки по формулам сокращённого умножения,
+                  например, <span class="pill">(a+b)² = a² + 2ab + b²</span>. Однако на вопрос
+                  «Почему это равенство верно? Почему не a² + b²?» они не могут дать ответа, кроме
+                  «Так в учебнике написано». Геометрическая интерпретация формулы им неизвестна.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🧩</div>
+                <div>
+                  <div><b>Подсказка</b>: пусть ученики «сами откроют» формулу двумя путями — через умножение и через площадь.</div>
+                  <small>Слова-триггеры: «разбей квадрат», «докажи руками», «сравни строгость и наглядность».</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case1_user" placeholder="Опишите, что вы сделаете на уроке (шаги) и почему это работает."></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref1">Показать эталон</button>
+                <span class="muted small">Совет: сначала напишите своё, потом сравните.</span>
+              </div>
+
+              <div class="card solution hide" id="ref1">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Вернуться к истокам формулы. Предложить учащимся вывести её самостоятельно двумя способами:
+                  алгебраически (умножением <span class="pill">(a+b)(a+b)</span>) и геометрически (построив квадрат со стороной
+                  <span class="pill">(a+b)</span> и разбив его на четыре части: два квадрата и два прямоугольника). Обсудить, какой способ нагляднее, а какой — строже.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Формальные знания без понимания хрупки. Алгебраический вывод
+                  развивает навык тождественных преобразований, геометрический — визуально-образное мышление и межпредметные связи
+                  (алгебра–геометрия). Реализуется принцип единства интуиции и логики.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q1" data-answer="b">
+                  <legend>Мини-тест: что здесь «ключевой поворот» в методике?</legend>
+                  <label class="opt"><input type="radio" name="q1" value="a"> Ускорить отработку формулы через больше упражнений на раскрытие скобок</label>
+                  <label class="opt"><input type="radio" name="q1" value="b"> Дать два независимых вывода (алгебраический и геометрический) и сравнить их</label>
+                  <label class="opt"><input type="radio" name="q1" value="c"> Запретить вопросы «почему» и требовать запоминания как нормы</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q1">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q1">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q1"></div>
+                  <div class="result hide" data-explain="q1">
+                    Правильный ответ: <b>B</b>. Смысл — снять «магичность» формулы и построить понимание через два канала: логический и наглядный.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Визуальная модель (тест-иллюстрация)</h3>
+              <div class="svgWrap" aria-label="Квадрат (a+b) разбит на части">
+                <svg viewBox="0 0 520 340" role="img">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1">
+                      <stop offset="0" stop-color="rgba(124,92,255,.8)"/>
+                      <stop offset="1" stop-color="rgba(46,229,157,.55)"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- big square -->
+                  <rect x="60" y="30" width="260" height="260" rx="18" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+                  <!-- partition -->
+                  <line x1="190" y1="30" x2="190" y2="290" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+                  <line x1="60" y1="160" x2="320" y2="160" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+
+                  <!-- parts -->
+                  <rect x="60" y="30" width="130" height="130" rx="14" fill="rgba(124,92,255,.18)"/>
+                  <rect x="190" y="160" width="130" height="130" rx="14" fill="rgba(46,229,157,.14)"/>
+                  <rect x="190" y="30" width="130" height="130" rx="14" fill="rgba(255,204,102,.12)"/>
+                  <rect x="60" y="160" width="130" height="130" rx="14" fill="rgba(255,204,102,.12)"/>
+
+                  <!-- labels -->
+                  <text x="125" y="105" text-anchor="middle" fill="rgba(232,236,255,.95)" font-size="18" font-family="ui-monospace">a²</text>
+                  <text x="255" y="235" text-anchor="middle" fill="rgba(232,236,255,.95)" font-size="18" font-family="ui-monospace">b²</text>
+                  <text x="255" y="105" text-anchor="middle" fill="rgba(232,236,255,.95)" font-size="16" font-family="ui-monospace">ab</text>
+                  <text x="125" y="235" text-anchor="middle" fill="rgba(232,236,255,.95)" font-size="16" font-family="ui-monospace">ab</text>
+
+                  <!-- side markers -->
+                  <text x="125" y="18" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="14" font-family="ui-monospace">a</text>
+                  <text x="255" y="18" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="14" font-family="ui-monospace">b</text>
+                  <text x="35" y="105" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="14" font-family="ui-monospace">a</text>
+                  <text x="35" y="235" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="14" font-family="ui-monospace">b</text>
+
+                  <text x="390" y="70" fill="rgba(232,236,255,.92)" font-size="14">Площадь квадрата:</text>
+                  <text x="390" y="92" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">(a+b)² = a² + ab + ab + b²</text>
+                  <text x="390" y="120" fill="url(#g1)" font-size="14" font-weight="700">⇒ a² + 2ab + b²</text>
+                </svg>
+              </div>
+              <p class="small" style="margin-top:10px;">Можно использовать как слайд/картинку для обсуждения «почему не a² + b²?». Два прямоугольника — это и есть <span class="pill">2ab</span>.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 2 -->
+      <details class="case" data-case="2">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 2</span><span>Дроби</span></div>
+            <div class="h">«Дроби: действие без образа»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Ученик 6-го класса правильно выполняет алгоритм сложения дробей с разными знаменателями.
+                  Однако в текстовой задаче «сложить <span class="pill">1/2</span> и <span class="pill">1/3</span> пирога»
+                  даёт ответ <span class="pill">2/5</span>, аргументируя: «числители и знаменатели складываются».
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🍰</div>
+                <div>
+                  <div><b>Подсказка</b>: вернуть смысл дроби как величины/доли через модель «общей меры».</div>
+                  <small>Слова-триггеры: «части разного размера», «приведи к одинаковым кусочкам», «общий знаменатель — это общий размер доли».</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case2_user" placeholder="Как вы остановите «алгоритм без смысла» и чем замените?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref2">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref2">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Приостановить изучение формальных алгоритмов и провести серию уроков с наглядным моделированием дробей (круги/полоски/прямоугольники).
+                  Предложить сложить две полоски бумаги: одну, разделённую пополам, и другую — на три части. Наводящие вопросы:
+                  «Можно ли сложить разные по размеру части? Что нужно сделать, чтобы части стали одинаковыми?».
+                  Ввести «общую меру» (знаменатель) через разрезание на одинаковые доли.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Ошибка — про отсутствие понимания дроби как числа и чувства величины.
+                  Материальные модели формируют доформальные представления — фундамент для формальных правил (движение от конкретного к абстрактному).</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q2" data-answer="c">
+                  <legend>Мини-тест: какая реплика учителя наиболее «лечит» ошибку 2/5?</legend>
+                  <label class="opt"><input type="radio" name="q2" value="a"> «Запомни: так делать нельзя. Просто выучи правило.»</label>
+                  <label class="opt"><input type="radio" name="q2" value="b"> «Давай решим ещё 20 примеров на общий знаменатель.»</label>
+                  <label class="opt"><input type="radio" name="q2" value="c"> «Можно ли сложить кусочки разного размера? Как сделать их одинаковыми?»</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q2">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q2">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q2"></div>
+                  <div class="result hide" data-explain="q2">
+                    Правильный ответ: <b>C</b>. Вопросы переводят внимание с «символов» на «величины» и заводят к идее общей меры.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Наглядная модель (полоски)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 300" role="img">
+                  <rect x="40" y="40" width="440" height="52" rx="14" fill="rgba(124,92,255,.12)" stroke="rgba(255,255,255,.18)"/>
+                  <line x1="260" y1="40" x2="260" y2="92" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+                  <text x="40" y="32" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">1/2</text>
+                  <text x="260" y="125" text-anchor="middle" fill="rgba(232,236,255,.9)" font-size="12">две равные части</text>
+
+                  <rect x="40" y="140" width="440" height="52" rx="14" fill="rgba(46,229,157,.10)" stroke="rgba(255,255,255,.18)"/>
+                  <line x1="186.7" y1="140" x2="186.7" y2="192" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+                  <line x1="333.3" y1="140" x2="333.3" y2="192" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+                  <text x="40" y="132" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">1/3</text>
+                  <text x="260" y="225" text-anchor="middle" fill="rgba(232,236,255,.9)" font-size="12">три равные части</text>
+
+                  <text x="40" y="260" fill="rgba(232,236,255,.92)" font-size="14">Идея «общей меры»:</text>
+                  <text x="40" y="282" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">привести к одинаковым кусочкам ⇒ общий знаменатель</text>
+                </svg>
+              </div>
+              <p class="small" style="margin-top:10px;">Здесь легко показать: половинка ≠ треть. Значит «2/5» не имеет смысла как сумма долей пирога.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 3 -->
+      <details class="case" data-case="3">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 3</span><span>Тригонометрия</span></div>
+            <div class="h">«Тригонометрия: функции оторваны от окружности»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Учащиеся 10-го класса заучили значения sin и cos для основных углов (0°, 30°, 45°…),
+                  но не могут объяснить <span class="pill">sin(400°)</span> или <span class="pill">cos(-50°)</span>.
+                  Они не связывают функции с единичной окружностью и не понимают периодичности.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🧭</div>
+                <div>
+                  <div><b>Подсказка</b>: сначала «накрутка угла» на окружности (динамика), потом формулы периодичности.</div>
+                  <small>GeoGebra/анимация — идеально. Важно: отрицательное направление и несколько оборотов.</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case3_user" placeholder="Как вы свяжете sin/cos с единичной окружностью и периодичностью?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref3">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref3">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Использовать динамическую среду (например, GeoGebra). Построить единичную окружность и показать,
+                  как при изменении угла меняется проекция радиус-вектора на оси (cos и sin). «Накрутить» несколько оборотов,
+                  пройти углы отрицательно и увидеть повторяемость. Затем ввести запись <span class="pill">sin(α + 2πn) = sin α</span>.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Тригонометрические функции — функции от угла поворота, а не только
+                  от острого угла треугольника. Визуализация формирует целостное динамическое представление, необходимое для уравнений/неравенств.
+                  Реализуется деятельностный подход.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q3" data-answer="a">
+                  <legend>Мини-тест: что означает 400° на окружности?</legend>
+                  <label class="opt"><input type="radio" name="q3" value="a"> Это 360° + 40°, то есть тот же луч, что и для 40°</label>
+                  <label class="opt"><input type="radio" name="q3" value="b"> Это угол, для которого sin не определён</label>
+                  <label class="opt"><input type="radio" name="q3" value="c"> Это «слишком большой» угол, его нельзя использовать</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q3">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q3">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q3"></div>
+                  <div class="result hide" data-explain="q3">
+                    Правильный ответ: <b>A</b>. 400° эквивалентен 40° по положению на окружности → периодичность.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Единичная окружность (тест-иллюстрация)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 340" role="img">
+                  <circle cx="210" cy="170" r="120" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+                  <line x1="90" y1="170" x2="330" y2="170" stroke="rgba(255,255,255,.18)" />
+                  <line x1="210" y1="50" x2="210" y2="290" stroke="rgba(255,255,255,.18)" />
+
+                  <!-- angle ray -->
+                  <line x1="210" y1="170" x2="310" y2="110" stroke="rgba(124,92,255,.85)" stroke-width="3" />
+                  <circle cx="310" cy="110" r="6" fill="rgba(124,92,255,.9)"/>
+
+                  <!-- projections -->
+                  <line x1="310" y1="110" x2="310" y2="170" stroke="rgba(46,229,157,.85)" stroke-width="3"/>
+                  <line x1="310" y1="110" x2="210" y2="110" stroke="rgba(255,204,102,.85)" stroke-width="3"/>
+
+                  <text x="352" y="118" fill="rgba(46,229,157,.95)" font-size="13" font-family="ui-monospace">sin(α)</text>
+                  <text x="222" y="102" fill="rgba(255,204,102,.95)" font-size="13" font-family="ui-monospace">cos(α)</text>
+                  <text x="335" y="80" fill="rgba(232,236,255,.92)" font-size="13">«проекции радиуса»</text>
+
+                  <text x="70" y="318" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">повторяемость: α → α + 360°·n (или 2πn)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 4 -->
+      <details class="case" data-case="4">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 4</span><span>Геометрия</span></div>
+            <div class="h">«Теоремы геометрии как «магические» заклинания»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Учащийся формулирует теорему Пифагора, но не может её доказать. На вопрос «почему верна?» — пожимает плечами.
+                  Для него теорема — догма, а не утверждение, истинность которого устанавливают логически.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🧪</div>
+                <div>
+                  <div><b>Подсказка</b>: сначала «открытие» через эксперимент (площади), потом — классическое доказательство.</div>
+                  <small>Фишка: когнитивный эффект «я сам понял» → мотивация к доказательствам.</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case4_user" placeholder="Как вы организуете открытие и переход к доказательству?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref4">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref4">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Лабораторная работа по «открытию» теоремы. Группы получают прямоугольные треугольники и квадраты на сторонах.
+                  Задача: установить экспериментальную зависимость между площадями. Затем обсуждение классических доказательств (через достроение до квадрата).</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Переводит усвоение из пассивного в активное «открытие». Ученик — соучастник познания,
+                  растёт мотивация и глубина понимания. Соответствует проблемному обучению и историческому пути развития математики.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q4" data-answer="b">
+                  <legend>Мини-тест: почему эксперимент полезен, хотя он не «доказательство»?</legend>
+                  <label class="opt"><input type="radio" name="q4" value="a"> Потому что заменяет доказательство полностью</label>
+                  <label class="opt"><input type="radio" name="q4" value="b"> Потому что создаёт гипотезу и мотивацию, после чего легче принять строгость доказательства</label>
+                  <label class="opt"><input type="radio" name="q4" value="c"> Потому что так быстрее пройти тему без логики</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q4">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q4">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q4"></div>
+                  <div class="result hide" data-explain="q4">
+                    Правильный ответ: <b>B</b>. Эксперимент = мост к доказательству: «я вижу закономерность» → «я хочу понять почему».
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Схема Пифагора (тест-иллюстрация)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 320" role="img">
+                  <polygon points="120,240 120,120 260,240" fill="rgba(124,92,255,.12)" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+                  <rect x="70" y="240" width="50" height="50" fill="rgba(46,229,157,.10)" stroke="rgba(255,255,255,.18)"/>
+                  <rect x="120" y="70" width="50" height="50" fill="rgba(46,229,157,.10)" stroke="rgba(255,255,255,.18)"/>
+                  <rect x="260" y="240" width="80" height="80" fill="rgba(255,204,102,.10)" stroke="rgba(255,255,255,.18)"/>
+                  <text x="95" y="272" fill="rgba(232,236,255,.9)" font-size="13" font-family="ui-monospace">a²</text>
+                  <text x="145" y="102" fill="rgba(232,236,255,.9)" font-size="13" font-family="ui-monospace">b²</text>
+                  <text x="295" y="285" fill="rgba(232,236,255,.9)" font-size="13" font-family="ui-monospace">c²</text>
+                  <text x="40" y="30" fill="rgba(169,178,218,.95)" font-size="13">Идея: площади квадратов на катетах «складываются» в площадь квадрата на гипотенузе</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 5 -->
+      <details class="case" data-case="5">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 5</span><span>Текстовые задачи</span></div>
+            <div class="h">«Страх перед текстовыми задачами»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Ученики, успешно решающие уравнения, впадают в ступор при виде задач на движение/работу.
+                  Они не умеют переводить текст в математический язык: условие, вопрос, связи величин.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🗺️</div>
+                <div>
+                  <div><b>Подсказка</b>: «не уравнение первым» — сначала схема/таблица/диаграмма + пошаговый алгоритм.</div>
+                  <small>Это часто не математика, а регулятивные навыки (план, контроль, перевод языка).</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case5_user" placeholder="Как вы научите 'переводить' задачу в модель?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref5">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref5">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Метод визуализации и опорных схем: схема (движение), таблица (работа/проценты), диаграмма.
+                  Этапы: 1) понять сюжет; 2) обозначить переменные; 3) построить модель; 4) записать уравнение; 5) решить; 6) интерпретировать результат.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Страх часто вызван общеучебными трудностями (анализ текста, планирование).
+                  Схемы организуют мысль и делают связи наглядными. Формируются метапредметные УУД (познавательные и регулятивные).</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q5" data-answer="c">
+                  <legend>Мини-тест: какой первый шаг при обучении задачам на движение?</legend>
+                  <label class="opt"><input type="radio" name="q5" value="a"> Сразу записать уравнение, не читая дважды</label>
+                  <label class="opt"><input type="radio" name="q5" value="b"> Выучить набор готовых формул</label>
+                  <label class="opt"><input type="radio" name="q5" value="c"> Нарисовать схему/таблицу и только затем переводить в уравнение</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q5">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q5">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q5"></div>
+                  <div class="result hide" data-explain="q5">
+                    Правильный ответ: <b>C</b>. Модель делает текст «переводимым» и снимает ступор.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Опорная таблица (тест-шаблон)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 300" role="img">
+                  <text x="26" y="36" fill="rgba(232,236,255,.92)" font-size="14">Шаблон для задач на движение</text>
+                  <rect x="26" y="52" width="468" height="210" rx="16" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <line x1="26" y1="98" x2="494" y2="98" stroke="rgba(255,255,255,.12)"/>
+                  <line x1="182" y1="52" x2="182" y2="262" stroke="rgba(255,255,255,.12)"/>
+                  <line x1="338" y1="52" x2="338" y2="262" stroke="rgba(255,255,255,.12)"/>
+
+                  <text x="104" y="84" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="12" font-family="ui-monospace">объект</text>
+                  <text x="260" y="84" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="12" font-family="ui-monospace">скорость v</text>
+                  <text x="416" y="84" text-anchor="middle" fill="rgba(169,178,218,.95)" font-size="12" font-family="ui-monospace">время t</text>
+
+                  <text x="104" y="138" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="12">1</text>
+                  <text x="260" y="138" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="12">…</text>
+                  <text x="416" y="138" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="12">…</text>
+
+                  <text x="104" y="188" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="12">2</text>
+                  <text x="260" y="188" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="12">…</text>
+                  <text x="416" y="188" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="12">…</text>
+
+                  <text x="260" y="240" text-anchor="middle" fill="rgba(124,92,255,.95)" font-size="12" font-family="ui-monospace">s = v · t</text>
+                </svg>
+              </div>
+              <p class="small" style="margin-top:10px;">Сначала «скелет» (таблица/схема), потом формулы. Это снимает хаос в голове.</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 6 -->
+      <details class="case" data-case="6">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 6</span><span>Анализ</span></div>
+            <div class="h">«Производная как абстракция, лишённая смысла»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Учащиеся вычисляют производные по правилам, но не истолковывают физический и геометрический смысл.
+                  На вопрос «что показывает производная?» отвечают шаблонно: «скорость изменения».
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">📈</div>
+                <div>
+                  <div><b>Подсказка</b>: две призмы — касательная (геометрия) и мгновенная скорость (физика), затем связать.</div>
+                  <small>Ключевая фраза: «угловой коэффициент касательной = мгновенная скорость изменения».</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case6_user" placeholder="Как вы введёте производную так, чтобы она 'ожила'?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref6">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref6">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Вводить через две задачи: (1) касательная к кривой (секущая стремится к касательной),
+                  (2) мгновенная скорость (средняя скорость на малом промежутке стремится к мгновенной). Использовать анимацию.
+                  Связать смыслы: угловой коэффициент касательной равен скорости изменения функции в точке.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Производная — обобщение физических и геометрических идей.
+                  Игнорирование прикладного смысла ведёт к формализму. Это принцип научности и связи теории с практикой (особенно важно для «Физики»).</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q6" data-answer="b">
+                  <legend>Мини-тест: что «объединяет» два смысла производной?</legend>
+                  <label class="opt"><input type="radio" name="q6" value="a"> То, что производная — это всегда площадь под графиком</label>
+                  <label class="opt"><input type="radio" name="q6" value="b"> То, что наклон касательной численно равен мгновенной скорости изменения</label>
+                  <label class="opt"><input type="radio" name="q6" value="c"> То, что производная нужна только для формул</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q6">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q6">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q6"></div>
+                  <div class="result hide" data-explain="q6">
+                    Правильный ответ: <b>B</b>. Геометрия (наклон) и физика (мгновенная скорость) встречаются в одном числе.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Касательная и секущая (тест-иллюстрация)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 320" role="img">
+                  <rect x="30" y="30" width="460" height="240" rx="16" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <!-- axes -->
+                  <line x1="60" y1="240" x2="460" y2="240" stroke="rgba(255,255,255,.18)"/>
+                  <line x1="60" y1="240" x2="60" y2="60" stroke="rgba(255,255,255,.18)"/>
+                  <!-- curve -->
+                  <path d="M 60 220 C 150 210, 220 165, 300 130 C 360 105, 420 95, 460 90"
+                        fill="none" stroke="rgba(124,92,255,.85)" stroke-width="3"/>
+                  <!-- points -->
+                  <circle cx="250" cy="155" r="6" fill="rgba(46,229,157,.9)"/>
+                  <circle cx="330" cy="120" r="6" fill="rgba(255,204,102,.9)"/>
+                  <!-- secant -->
+                  <line x1="250" y1="155" x2="330" y2="120" stroke="rgba(255,204,102,.85)" stroke-width="2"/>
+                  <!-- tangent (approx) -->
+                  <line x1="185" y1="190" x2="355" y2="105" stroke="rgba(46,229,157,.85)" stroke-width="2"/>
+
+                  <text x="60" y="290" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">секущая → касательная (Δx → 0)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 7 -->
+      <details class="case" data-case="7">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 7</span><span>Стереометрия</span></div>
+            <div class="h">«Аксиоматический метод как набор непонятных правил»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  В 10 классе при изучении стереометрии ученики не понимают, зачем нужны аксиомы:
+                  «Почему без доказательства? Кто так решил?» Это мешает строить доказательства теорем.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">♟️</div>
+                <div>
+                  <div><b>Подсказка</b>: аналогия с правилами игры + мини-проект «придумай свою геометрию».</div>
+                  <small>Идея: аксиомы — договорённость, не произвол, и из них строят непротиворечивую систему.</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case7_user" placeholder="Какая аналогия и какое задание помогут прожить аксиоматический метод?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref7">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref7">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Аналогия с шахматами: «можно ли доказать, почему конь ходит буквой Г?».
+                  Аксиомы — «правила игры» в геометрии. Дать задание: придумать мини-геометрию с 3–4 аксиомами и вывести 1–2 теоремы.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Понимание аксиоматического метода критически важно: аксиомы — отправная точка для теории,
+                  а не произвол. Проектная деятельность развивает логическую культуру и чувство системы.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q7" data-answer="a">
+                  <legend>Мини-тест: почему аксиомы «нельзя доказать» внутри системы?</legend>
+                  <label class="opt"><input type="radio" name="q7" value="a"> Потому что они служат исходными правилами, из которых выводят остальные утверждения</label>
+                  <label class="opt"><input type="radio" name="q7" value="b"> Потому что математика не любит доказательства</label>
+                  <label class="opt"><input type="radio" name="q7" value="c"> Потому что учитель так сказал</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q7">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q7">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q7"></div>
+                  <div class="result hide" data-explain="q7">
+                    Правильный ответ: <b>A</b>. Аксиомы — стартовые правила. Доказательство всегда опирается на более базовые утверждения.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>«Правила игры» (мини-плакат)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 260" role="img">
+                  <rect x="28" y="24" width="464" height="210" rx="18" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <text x="52" y="62" fill="rgba(232,236,255,.92)" font-size="14">Аксиомы = правила</text>
+                  <text x="52" y="90" fill="rgba(169,178,218,.95)" font-size="13">Шахматы: «почему конь ходит Г?» — это не доказывают, это принимают.</text>
+                  <text x="52" y="132" fill="rgba(232,236,255,.92)" font-size="14">Теоремы = выводы</text>
+                  <text x="52" y="160" fill="rgba(169,178,218,.95)" font-size="13">Из правил логически выводят новые факты — это и есть доказательство.</text>
+                  <text x="52" y="202" fill="rgba(124,92,255,.95)" font-size="13" font-family="ui-monospace">мини-проект: 3–4 аксиомы → 1–2 теоремы</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 8 -->
+      <details class="case" data-case="8">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 8</span><span>Параметры</span></div>
+            <div class="h">«Непонимание условия задачи с параметром»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Учащиеся 9–11 классов воспринимают параметр как переменную. В задаче
+                  «Для каких <span class="pill">a</span> уравнение <span class="pill">ax = 1</span> имеет решение?»
+                  делят на <span class="pill">a</span>, не рассматривая случай <span class="pill">a=0</span>.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🎛️</div>
+                <div>
+                  <div><b>Подсказка</b>: параметр = «регулятор» семейства уравнений, критические случаи — обязательны.</div>
+                  <small>Графика/качественное исследование: «что меняется, когда a проходит через 0?»</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case8_user" placeholder="Как вы объясните параметр и привьёте привычку проверять критические случаи?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref8">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref8">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Ввести параметр как «регулятор» семейства уравнений. Использовать графическую интерпретацию и выделить критические точки (здесь <span class="pill">a=0</span>),
+                  где качественно меняется поведение. Акцент: исследование всех случаев, а не «одно решение».</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Параметры требуют полного логического исследования. Графика помогает визуализировать изменение.
+                  Формируется исследовательская компетентность и готовность к сложным задачам.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q8" data-answer="c">
+                  <legend>Мини-тест: что нужно сделать перед делением на a?</legend>
+                  <label class="opt"><input type="radio" name="q8" value="a"> Делить сразу — это же алгебра</label>
+                  <label class="opt"><input type="radio" name="q8" value="b"> Подставить любое число вместо a</label>
+                  <label class="opt"><input type="radio" name="q8" value="c"> Проверить, может ли a быть 0, и отдельно рассмотреть этот случай</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q8">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q8">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q8"></div>
+                  <div class="result hide" data-explain="q8">
+                    Правильный ответ: <b>C</b>. Делить можно только на ненулевое — критические случаи в параметрах обязательны.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Семейство уравнений (визуальная идея)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 280" role="img">
+                  <rect x="28" y="28" width="464" height="204" rx="18" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <text x="52" y="70" fill="rgba(232,236,255,.92)" font-size="14">Параметр a = «ручка регулятора»</text>
+                  <text x="52" y="100" fill="rgba(169,178,218,.95)" font-size="13">ax = 1 — это не одно уравнение, а семейство.</text>
+
+                  <text x="52" y="145" fill="rgba(232,236,255,.92)" font-size="14">Критический случай</text>
+                  <text x="52" y="175" fill="rgba(255,92,124,.95)" font-size="13" font-family="ui-monospace">a = 0 → 0·x = 1 (невозможно)</text>
+
+                  <text x="52" y="214" fill="rgba(124,92,255,.95)" font-size="13" font-family="ui-monospace">a ≠ 0 → x = 1/a (решение есть)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 9 -->
+      <details class="case" data-case="9">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 9</span><span>Интеграл</span></div>
+            <div class="h">«Интеграл — это только площадь?»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Ученики знают «интеграл = площадь под графиком», но не видят связи с первообразной
+                  (Ньютон–Лейбниц) и не понимают применение (работа силы, путь по скорости и т.д.).
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🌉</div>
+                <div>
+                  <div><b>Подсказка</b>: построить мост через S(x) — площадь как функция верхнего предела, затем S'(x)=f(x).</div>
+                  <small>После моста — показать физические «приращения»: работа, путь, энергия.</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case9_user" placeholder="Как вы раскроете интеграл как приращение первообразной?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref9">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref9">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Рассмотреть S(x) — площадь криволинейной трапеции как функцию верхнего предела. Показать, что S'(x)=f(x),
+                  то есть S(x) — первообразная. Обобщить: интеграл — приращение первообразной. Затем рассмотреть физические задачи (работа/путь).</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Узкое понимание интеграла ограничивает применение. Связь с первообразной даёт
+                  целостное представление анализа как системы и расширяет функциональность понятия.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q9" data-answer="b">
+                  <legend>Мини-тест: что выражает формула Ньютона–Лейбница?</legend>
+                  <label class="opt"><input type="radio" name="q9" value="a"> Интеграл всегда равен площади, и всё</label>
+                  <label class="opt"><input type="radio" name="q9" value="b"> Интеграл — это приращение первообразной на отрезке</label>
+                  <label class="opt"><input type="radio" name="q9" value="c"> Интеграл нужен только для вычисления производных</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q9">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q9">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q9"></div>
+                  <div class="result hide" data-explain="q9">
+                    Правильный ответ: <b>B</b>. Это «разность значений первообразной» — универсальный смысл приращения.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Площадь как функция S(x)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 320" role="img">
+                  <rect x="30" y="30" width="460" height="240" rx="16" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <line x1="60" y1="240" x2="460" y2="240" stroke="rgba(255,255,255,.18)"/>
+                  <line x1="60" y1="240" x2="60" y2="60" stroke="rgba(255,255,255,.18)"/>
+                  <path d="M 60 210 C 150 190, 230 160, 300 120 C 360 90, 410 85, 460 95"
+                        fill="none" stroke="rgba(124,92,255,.85)" stroke-width="3"/>
+
+                  <!-- shaded area up to x0 -->
+                  <path d="M 60 240 L 60 210 C 150 190, 230 160, 300 120 C 300 120, 300 120, 300 120 L 300 240 Z"
+                        fill="rgba(46,229,157,.12)"/>
+
+                  <line x1="300" y1="240" x2="300" y2="120" stroke="rgba(46,229,157,.65)" stroke-width="2"/>
+                  <text x="310" y="118" fill="rgba(46,229,157,.95)" font-size="12" font-family="ui-monospace">x</text>
+
+                  <text x="70" y="290" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">S(x) = ∫ f(t) dt,  S'(x) = f(x)</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 10 -->
+      <details class="case" data-case="10">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 10</span><span>Векторы</span></div>
+            <div class="h">«Векторы: алгебраические действия без геометрической интерпретации»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Ученики умеют складывать векторы по правилу треугольника и находить координаты суммы,
+                  но не понимают, зачем это нужно. Связь с физическими прототипами (силы, скорости) не видят.
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🛶</div>
+                <div>
+                  <div><b>Подсказка</b>: начать с физической задачи (лодка + течение) и «родить» правило сложения из ситуации.</div>
+                  <small>Потом — координаты как способ считать быстрее.</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case10_user" placeholder="Как вы мотивируете сложение векторов через реальный сюжет?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref10">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref10">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Начать с физической задачи: лодка плывёт поперёк реки (скорость v1), течение v2 — какой путь?
+                  Результирующая скорость — сумма векторов v1+v2. Показать, как правило треугольника/параллелограмма естественно вытекает.
+                  Затем ввести координаты для вычислений.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Векторный метод универсален: решает геометрию и физику алгебраически.
+                  Физический контекст мотивирует и реализует межпредметную интеграцию (особенно для профиля «Математика–Физика»).</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q10" data-answer="a">
+                  <legend>Мини-тест: что такое v1+v2 в задаче про лодку?</legend>
+                  <label class="opt"><input type="radio" name="q10" value="a"> Результирующая скорость движения относительно берега</label>
+                  <label class="opt"><input type="radio" name="q10" value="b"> Ошибка, скорости нельзя складывать</label>
+                  <label class="opt"><input type="radio" name="q10" value="c"> Это только формальность для контрольной</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q10">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q10">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q10"></div>
+                  <div class="result hide" data-explain="q10">
+                    Правильный ответ: <b>A</b>. Сумма векторов даёт реальный физический смысл — итоговую скорость.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Сложение векторов (параллелограмм)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 300" role="img">
+                  <rect x="30" y="30" width="460" height="220" rx="16" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <circle cx="120" cy="200" r="4" fill="rgba(232,236,255,.9)"/>
+                  <line x1="120" y1="200" x2="270" y2="200" stroke="rgba(124,92,255,.85)" stroke-width="3"/>
+                  <line x1="120" y1="200" x2="180" y2="100" stroke="rgba(46,229,157,.85)" stroke-width="3"/>
+                  <line x1="180" y1="100" x2="330" y2="100" stroke="rgba(124,92,255,.35)" stroke-width="2"/>
+                  <line x1="270" y1="200" x2="330" y2="100" stroke="rgba(46,229,157,.35)" stroke-width="2"/>
+                  <line x1="120" y1="200" x2="330" y2="100" stroke="rgba(255,204,102,.85)" stroke-width="3"/>
+                  <text x="275" y="220" fill="rgba(124,92,255,.95)" font-size="12" font-family="ui-monospace">v1</text>
+                  <text x="188" y="104" fill="rgba(46,229,157,.95)" font-size="12" font-family="ui-monospace">v2</text>
+                  <text x="335" y="105" fill="rgba(255,204,102,.95)" font-size="12" font-family="ui-monospace">v1+v2</text>
+                  <text x="40" y="280" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">правило параллелограмма</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- CASE 11 -->
+      <details class="case" data-case="11">
+        <summary>
+          <div class="caseTitle">
+            <div class="n"><span class="pill">Кейс 11</span><span>Вероятности</span></div>
+            <div class="h">«Статистика и теория вероятностей: недоверие и формализм»</div>
+          </div>
+          <div class="chev" aria-hidden="true">⌄</div>
+        </summary>
+        <div class="content">
+          <div class="cols">
+            <div class="card">
+              <h3>Проблемная ситуация</h3>
+              <div class="problem">
+                <p>
+                  Учащиеся формально вычисляют вероятность, но интуитивно не доверяют результату.
+                  Например, считают, что «две решки» и «орёл и решка» равновероятны, ведь «монеты одинаковые».
+                </p>
+              </div>
+
+              <div class="hint">
+                <div class="ic">🎲</div>
+                <div>
+                  <div><b>Подсказка</b>: сначала эксперимент (частоты), потом пространство исходов и «двумя способами» для ОР.</div>
+                  <small>Когнитивный конфликт → правильная модель.</small>
+                </div>
+              </div>
+
+              <h3 style="margin-top:12px;">Ваше решение и обоснование</h3>
+              <textarea data-save="case11_user" placeholder="Как вы свяжете экспериментальные частоты и теоретическую модель?"></textarea>
+
+              <div class="row">
+                <button class="btn" type="button" data-toggle="ref11">Показать эталон</button>
+              </div>
+
+              <div class="card solution hide" id="ref11">
+                <h3>Эталонное решение</h3>
+                <p><b>Решение:</b> Эксперимент: группы делают 50–100 подбрасываний двух монет и записывают результаты.
+                  Суммируем частоты: «орёл и решка» встречается примерно вдвое чаще (ОР и РО). Потом вводим пространство элементарных событий и равновозможность.</p>
+                <p style="margin-top:8px;"><b>Обоснование:</b> Вероятность контринтуитивна. Эмпирика разрушает ложные стереотипы,
+                  создаёт когнитивный конфликт и подводит к корректной математической модели. Развивается статистическое мышление.</p>
+              </div>
+
+              <div class="quiz">
+                <fieldset class="q" data-quiz="q11" data-answer="b">
+                  <legend>Мини-тест: почему «ОР» вероятнее, чем «РР» при двух монетах?</legend>
+                  <label class="opt"><input type="radio" name="q11" value="a"> Потому что орёл «сильнее» решки</label>
+                  <label class="opt"><input type="radio" name="q11" value="b"> Потому что «ОР» включает два равновозможных исхода: ОР и РО</label>
+                  <label class="opt"><input type="radio" name="q11" value="c"> Потому что так принято в учебнике</label>
+                  <div class="row">
+                    <button class="btn" type="button" data-check="q11">Проверить</button>
+                    <button class="btn" type="button" data-showhint="q11">Пояснение</button>
+                  </div>
+                  <div class="result hide" data-result="q11"></div>
+                  <div class="result hide" data-explain="q11">
+                    Правильный ответ: <b>B</b>. «ОР» = два способа, «РР» = один способ → разная вероятность.
+                  </div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Пространство исходов (2 монеты)</h3>
+              <div class="svgWrap">
+                <svg viewBox="0 0 520 300" role="img">
+                  <rect x="40" y="40" width="440" height="200" rx="18" fill="rgba(0,0,0,.12)" stroke="rgba(255,255,255,.16)"/>
+                  <text x="60" y="78" fill="rgba(232,236,255,.92)" font-size="14">Ω = {ОО, ОР, РО, РР}</text>
+
+                  <rect x="80" y="105" width="160" height="44" rx="14" fill="rgba(46,229,157,.10)" stroke="rgba(255,255,255,.14)"/>
+                  <text x="160" y="133" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="13" font-family="ui-monospace">ОР</text>
+
+                  <rect x="280" y="105" width="160" height="44" rx="14" fill="rgba(46,229,157,.10)" stroke="rgba(255,255,255,.14)"/>
+                  <text x="360" y="133" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="13" font-family="ui-monospace">РО</text>
+
+                  <rect x="80" y="165" width="160" height="44" rx="14" fill="rgba(124,92,255,.10)" stroke="rgba(255,255,255,.14)"/>
+                  <text x="160" y="193" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="13" font-family="ui-monospace">РР</text>
+
+                  <rect x="280" y="165" width="160" height="44" rx="14" fill="rgba(124,92,255,.10)" stroke="rgba(255,255,255,.14)"/>
+                  <text x="360" y="193" text-anchor="middle" fill="rgba(232,236,255,.92)" font-size="13" font-family="ui-monospace">ОО</text>
+
+                  <text x="60" y="270" fill="rgba(169,178,218,.95)" font-size="13" font-family="ui-monospace">P(«орёл и решка») = 2/4 = 1/2</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <div class="footer" id="reflection">
+      <h2>Бланк для самооценки</h2>
+      <p>Итоговая рефлексия: проанализируйте свои результаты. В каких кейсах было трудно? Какие приёмы оказались новыми? Как планируете развивать компетенции дальше?</p>
+
+      <div class="checks">
+        <div class="checkItem">
+          <label>
+            <input type="checkbox" data-save="ref_hard" />
+            <span>Было трудно (отметьте, если да) — особенно: <span class="kbd">доказательства</span>, <span class="kbd">параметры</span>, <span class="kbd">текстовые задачи</span></span>
+          </label>
+          <textarea data-save="ref_hard_text" placeholder="Какие кейсы вызвали трудности и почему? (1–3 предложения)"></textarea>
+        </div>
+
+        <div class="checkItem">
+          <label>
+            <input type="checkbox" data-save="ref_new" />
+            <span>Новые методические приёмы</span>
+          </label>
+          <textarea data-save="ref_new_text" placeholder="Что было новым? (например: 'лабораторное открытие', 'модель общей меры', 'S(x)')"></textarea>
+        </div>
+
+        <div class="checkItem">
+          <label>
+            <input type="checkbox" data-save="ref_plan" />
+            <span>План развития компетенций</span>
+          </label>
+          <textarea data-save="ref_plan_text" placeholder="Что вы сделаете дальше? (1–2 конкретных шага: урок, задание, инструмент, чтение)"></textarea>
+        </div>
+
+        <div class="checkItem">
+          <label>
+            <input type="checkbox" data-save="ref_takeaway" />
+            <span>Главный вывод недели</span>
+          </label>
+          <textarea data-save="ref_takeaway_text" placeholder="Один главный вывод, который вы унесёте в практику преподавания."></textarea>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button class="btn primary" type="button" id="exportJson">Экспортировать ответы (JSON)</button>
+        <span class="small muted">Сохраняется локально в браузере. Экспорт — для переноса в БД/форму.</span>
+      </div>
+
+      <pre id="jsonOut" class="card hide" style="margin-top:12px; overflow:auto; white-space:pre; font-family:var(--mono); font-size:12px;"></pre>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Local save/load ----------
+    const KEY = "nwstd_cases_math_v1";
+
+    function loadState(){
+      try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+      catch { return {}; }
+    }
+    function saveState(state){
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+
+    const state = loadState();
+
+    // Restore inputs
+    document.querySelectorAll("[data-save]").forEach(el=>{
+      const k = el.getAttribute("data-save");
+      if(!k) return;
+
+      if(el.type === "checkbox"){
+        el.checked = !!state[k];
+        el.addEventListener("change", ()=>{
+          state[k] = el.checked;
+          saveState(state);
+        });
+        return;
+      }
+
+      if(state[k] != null) el.value = state[k];
+      el.addEventListener("input", ()=>{
+        state[k] = el.value;
+        saveState(state);
+      });
+    });
+
+    // Restore quiz choices + results
+    function quizKey(q){ return `quiz_${q}`; }
+    function quizDoneKey(q){ return `quizDone_${q}`; }
+
+    document.querySelectorAll("[data-quiz]").forEach(fs=>{
+      const q = fs.getAttribute("data-quiz");
+      const saved = state[quizKey(q)];
+      if(saved){
+        const r = fs.querySelector(`input[value="${saved}"]`);
+        if(r) r.checked = true;
+      }
+
+      // restore "done" styling
+      const done = !!state[quizDoneKey(q)];
+      if(done){
+        // Show last result if we saved it
+        const last = state[`quizLast_${q}`];
+        if(last){
+          const res = fs.querySelector(`[data-result="${q}"]`);
+          if(res){
+            res.classList.remove("hide");
+            res.classList.toggle("good", last.ok);
+            res.classList.toggle("bad", !last.ok);
+            res.textContent = last.msg;
+          }
+        }
+      }
+    });
+
+    // ---------- Reference toggles ----------
+    document.querySelectorAll("[data-toggle]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const id = btn.getAttribute("data-toggle");
+        const box = document.getElementById(id);
+        if(!box) return;
+        box.classList.toggle("hide");
+        btn.textContent = box.classList.contains("hide") ? "Показать эталон" : "Скрыть эталон";
+      });
+    });
+
+    // ---------- Quiz checking ----------
+    function updateScore(){
+      const total = document.querySelectorAll("[data-quiz]").length;
+      const done = Object.keys(state).filter(k=>k.startsWith("quizDone_") && state[k]).length;
+      document.getElementById("total").textContent = String(total);
+      document.getElementById("score").textContent = String(done);
+    }
+
+    function checkQuiz(q){
+      const fs = document.querySelector(`[data-quiz="${q}"]`);
+      if(!fs) return;
+
+      const answer = fs.getAttribute("data-answer");
+      const chosen = fs.querySelector("input[type=radio]:checked")?.value || null;
+
+      const res = fs.querySelector(`[data-result="${q}"]`);
+      if(!res) return;
+
+      if(!chosen){
+        res.classList.remove("hide","good","bad");
+        res.classList.add("bad");
+        res.textContent = "Выберите вариант ответа 🙂";
+        return;
+      }
+
+      state[quizKey(q)] = chosen;
+
+      const ok = chosen === answer;
+      const msg = ok ? "✅ Верно. Отлично." : "❌ Не совсем. Посмотрите пояснение и попробуйте ещё раз.";
+      res.classList.remove("hide","good","bad");
+      res.classList.add(ok ? "good" : "bad");
+      res.textContent = msg;
+
+      state[quizDoneKey(q)] = ok; // засчитываем только если верно
+      state[`quizLast_${q}`] = { ok, msg };
+      saveState(state);
+      updateScore();
+    }
+
+    document.querySelectorAll("[data-check]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const q = btn.getAttribute("data-check");
+        checkQuiz(q);
+      });
+    });
+
+    document.querySelectorAll("[data-showhint]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const q = btn.getAttribute("data-showhint");
+        const ex = document.querySelector(`[data-explain="${q}"]`);
+        if(ex) ex.classList.toggle("hide");
+        btn.textContent = ex && ex.classList.contains("hide") ? "Пояснение" : "Скрыть пояснение";
+      });
+    });
+
+    // ---------- Expand/Collapse/Reset ----------
+    document.getElementById("expandAll").addEventListener("click", ()=>{
+      document.querySelectorAll("details.case").forEach(d=>d.open=true);
+    });
+    document.getElementById("collapseAll").addEventListener("click", ()=>{
+      document.querySelectorAll("details.case").forEach(d=>d.open=false);
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+
+    document.getElementById("resetAll").addEventListener("click", ()=>{
+      if(!confirm("Сбросить все ответы и прогресс?")) return;
+      localStorage.removeItem(KEY);
+      location.reload();
+    });
+
+    // ---------- Export JSON ----------
+    document.getElementById("exportJson").addEventListener("click", ()=>{
+      const st = loadState();
+      const out = {
+        meta: {
+          program: "44.03.05 Педагогическое образование (2 профиля)",
+          profile: "Математика + доп. квалификация (информатика/физика/доп. образование)",
+          exportedAt: new Date().toISOString()
+        },
+        data: st
+      };
+      const pre = document.getElementById("jsonOut");
+      pre.textContent = JSON.stringify(out, null, 2);
+      pre.classList.remove("hide");
+      pre.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+
+    // init score
+    updateScore();
+  </script>
+</body>
+</html>
+```
